@@ -24,7 +24,7 @@ def main() -> None:
     ap.add_argument("--source", default="live", choices=["live", "simulated"])
     ap.add_argument("--out", default="data_export")
     ap.add_argument("--sample", type=int, default=20000, help="số dòng sổ lệnh/giao dịch chuẩn hóa xuất kèm (lấy cách đều)")
-    ap.add_argument("--min-train", type=int, default=3, help="số phiên tối thiểu để hiệu chỉnh ngưỡng cảnh báo")
+    ap.add_argument("--min-train", type=int, default=2, help="số phiên tối thiểu để hiệu chỉnh ngưỡng cảnh báo")
     a = ap.parse_args()
     s = load_settings()
     db = Database(a.db or s.db_path)

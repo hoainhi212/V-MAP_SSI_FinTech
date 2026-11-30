@@ -25,7 +25,7 @@ def render():
         "2. **Độ sâu mỏng**: độ sâu không quá P5 và z từ -2 trở xuống.\n"
         "3. **Áp lực bán**: WOBI không lớn hơn số nhỏ hơn trong hai giá trị P5 của mã và -0,20.\n\n"
         "Mức độ theo số điều kiện đồng thời: 1 = WATCH, 2 = WARNING, 3 = CRITICAL. Cảnh báo mở khi tín hiệu kéo dài "
-        "từ 2 phút liên tiếp và đóng khi hết tín hiệu 3 phút liên tiếp. Cần tối thiểu 3 phiên trước đó để hiệu chỉnh "
+        "từ 2 phút liên tiếp và đóng khi hết tín hiệu 3 phút liên tiếp. Cần tối thiểu 2 phiên trước đó để hiệu chỉnh "
         "ngưỡng; chưa đủ thì hệ thống không phát cảnh báo thay vì đặt ngưỡng tùy ý.")
 
     st.subheader("Giới hạn")

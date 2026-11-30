@@ -17,7 +17,7 @@ class AlertConfig:
     wobi_floor: float = -0.20    # sàn tuyệt đối để WOBI âm nhẹ không bị coi là áp lực bán
     persist_open: int = 2        # số phút liên tiếp có tín hiệu để mở cảnh báo (lọc nhiễu)
     persist_close: int = 3       # số phút liên tiếp hết tín hiệu để đóng cảnh báo (tránh nhấp nháy)
-    min_train_sessions: int = 3  # số phiên tối thiểu để hiệu chỉnh ngưỡng
+    min_train_sessions: int = 2  # số phiên tối thiểu để hiệu chỉnh ngưỡng (hạ từ 3 do mẫu ngắn)
     min_obs: int = 100
     window: int = 30
     min_periods: int = 10

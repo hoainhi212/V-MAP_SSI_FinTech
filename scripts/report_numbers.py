@@ -77,7 +77,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=None)
     ap.add_argument("--source", default="live", choices=["live", "simulated"])
-    ap.add_argument("--min-train", type=int, default=3)
+    ap.add_argument("--min-train", type=int, default=2)
     ap.add_argument("--out", default="report/numbers.md")
     ap.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
@@ -147,6 +147,14 @@ def main():
     L += ["## RQ2: tương quan hạng giữa OBI, WOBI, spread và độ sâu (toàn bộ mã, theo phút)", "",
           md_table(c.reset_index().rename(columns={"index": ""}).map(lambda v: vn(v, 3) if isinstance(v, float) else v)), "",
           f"- Tương quan spread và độ sâu theo từng mã: trung vị {vn(per_sym.median(), 3)}, từ {vn(per_sym.min(), 3)} đến {vn(per_sym.max(), 3)}.", ""]
+
+    # ---------- RQ2 (trong từng mã) ----------
+    within = book[["symbol"] + cols].copy()
+    for _c in cols:
+        within[_c] = within.groupby("symbol")[_c].rank(pct=True)
+    cw = within[cols].corr(method="spearman").round(3)
+    L += ["Tương quan hạng TRONG TỪNG MÃ (mỗi chỉ báo được xếp hạng phần trăm trong riêng mã đó, rồi gộp), tách hiệu ứng khác biệt giữa các mã:", "",
+          md_table(cw.reset_index().rename(columns={"index": ""}).map(lambda v: vn(v, 3) if isinstance(v, float) else v)), ""]
 
     # ---------- 7.2d RQ3 + độ nhạy ----------
     cfg0 = AlertConfig(min_train_sessions=a.min_train)
