@@ -1,0 +1,70 @@
+{
+  "source": "live",
+  "records_stored": {
+    "quotes": 841205,
+    "trades": 459031,
+    "index_ticks": 11927
+  },
+  "sessions": 4,
+  "disconnects": 27,
+  "reconnect_sec_median": 12.6,
+  "latency_ms_median": 574.583,
+  "latency_ms_p95": 1081.2525999999996,
+  "late_records": 0,
+  "quote_book_states": {
+    "incomplete": 1151,
+    "ok": 840054
+  },
+  "note_latency": "Mốc thời gian sàn có độ phân giải 1 giây nên độ trễ chỉ có ý nghĩa ở mức ~giây.",
+  "RQ1": {
+    "minutes": 837,
+    "concordance_rate": 1.0,
+    "divergence_minutes": 0,
+    "spearman_ret_mbi": 0.9821669523715899,
+    "regime_counts": {
+      "Giảm đồng thuận": 315,
+      "Tăng đồng thuận": 310,
+      "Trung tính / giằng co": 212
+    }
+  },
+  "breadth_crosscheck": {
+    "n": 0,
+    "mean_abs_diff": NaN,
+    "corr": NaN
+  },
+  "RQ2_spearman": {
+    "obi": {
+      "obi": 1.0,
+      "wobi": 0.959,
+      "spread_bps": 0.062,
+      "depth_total": 0.211
+    },
+    "wobi": {
+      "obi": 0.959,
+      "wobi": 1.0,
+      "spread_bps": 0.07,
+      "depth_total": 0.201
+    },
+    "spread_bps": {
+      "obi": 0.062,
+      "wobi": 0.07,
+      "spread_bps": 1.0,
+      "depth_total": 0.326
+    },
+    "depth_total": {
+      "obi": 0.211,
+      "wobi": 0.201,
+      "spread_bps": 0.326,
+      "depth_total": 1.0
+    }
+  },
+  "alerts": {
+    "total": 214,
+    "by_severity": {
+      "WATCH": 195,
+      "WARNING": 18,
+      "CRITICAL": 1
+    },
+    "evaluated_sessions": 2
+  }
+}

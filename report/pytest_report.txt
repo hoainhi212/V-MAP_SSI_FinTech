@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/Downloads/GPM1/V-MAP_SSI_FinTech/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/admin/Downloads/GPM1/V-MAP_SSI_FinTech
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_indicators.py::test_mbi_by_hand PASSED                        [  4%]
+tests/test_indicators.py::test_index_return PASSED                       [  8%]
+tests/test_indicators.py::test_obi_by_hand PASSED                        [ 12%]
+tests/test_indicators.py::test_wobi_by_hand PASSED                       [ 16%]
+tests/test_indicators.py::test_spread PASSED                             [ 20%]
+tests/test_indicators.py::test_tick_size_and_ticks PASSED                [ 24%]
+tests/test_indicators.py::test_depth_and_ratio PASSED                    [ 28%]
+tests/test_indicators.py::test_book_metrics_bundle_and_invalid PASSED    [ 32%]
+tests/test_indicators.py::test_regime_classification PASSED              [ 36%]
+tests/test_normalize.py::test_v3_trade_wire PASSED                       [ 40%]
+tests/test_normalize.py::test_v3_trade_ato_price_is_none PASSED          [ 44%]
+tests/test_normalize.py::test_v3_quote_wire_and_dataclass_forms PASSED   [ 48%]
+tests/test_normalize.py::test_v3_quote_missing_levels_are_empty_not_carried_over PASSED [ 52%]
+tests/test_normalize.py::test_v3_index_and_empty_side_incomplete PASSED  [ 56%]
+tests/test_normalize.py::test_v3_ack_and_legacy_still_work_through_collector PASSED [ 60%]
+tests/test_pipeline.py::test_duplicate_invalid_ignored_and_source_guard PASSED [ 64%]
+tests/test_pipeline.py::test_late_message_flagged PASSED                 [ 68%]
+tests/test_pipeline.py::test_rolling_z_has_no_lookahead PASSED           [ 72%]
+tests/test_pipeline.py::test_rolling_z_constant_series_does_not_explode PASSED [ 76%]
+tests/test_pipeline.py::test_alert_hysteresis_and_persistence PASSED     [ 80%]
+tests/test_pipeline.py::test_end_to_end_simulated_pipeline PASSED        [ 84%]
+tests/test_pipeline.py::test_walk_forward_without_enough_sessions_returns_no_alerts PASSED [ 88%]
+tests/test_reports.py::test_market_report_returns_pdf PASSED             [ 92%]
+tests/test_reports.py::test_stock_report_returns_pdf PASSED              [ 96%]
+tests/test_reports.py::test_report_history_roundtrip PASSED              [100%]
+
+=============================== warnings summary ===============================
+tests/test_reports.py::test_stock_report_returns_pdf
+  /Users/admin/Downloads/GPM1/V-MAP_SSI_FinTech/src/vmap/reports/stock_report.py:56: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+    sections.append({"heading":"Các thời điểm spread cao nhất","table":abnormal[[c for c in ["minute","spread_bps","depth_total","obi","wobi"] if c in abnormal]].round(4)})
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 25 passed, 1 warning in 3.81s =========================

@@ -1,0 +1,117 @@
+Binary file src/.DS_Store matches
+Binary file src/vmap/.DS_Store matches
+src/vmap/config.py:43:    streaming_url: str = "wss://stream.ssi.com.vn/ws/v3"
+src/vmap/config.py:49:    stream_url: str = "wss://stream.ssi.com.vn/ws/v3"
+src/vmap/config.py:52:    index_channel: str = "MI:VN30"
+src/vmap/config.py:54:    stream_channels: list[str] = field(default_factory=list)
+src/vmap/config.py:77:        self.streaming_url = self.streaming_url or self.stream_url or "wss://stream.ssi.com.vn/ws/v3"
+src/vmap/config.py:81:        if not self.stream_channels:
+src/vmap/config.py:83:            self.stream_channels = [f"X-QUOTE:{syms}", f"X-TRADE:{syms}", self.index_channel]
+src/vmap/config.py:91:    channels = [c.strip() for c in os.getenv("VMAP_STREAM_CHANNELS", "").split(";") if c.strip()]
+src/vmap/config.py:100:        os.getenv("SSI_STREAMING_URL") or os.getenv("SSI_STREAM_URL") or "wss://stream.ssi.com.vn/ws/v3"
+src/vmap/config.py:115:        index_channel=os.getenv("VMAP_INDEX_CHANNEL", "MI:VN30").strip(),
+src/vmap/config.py:117:        stream_channels=channels,
+src/vmap/config.py:127:def in_hours(t: time, windows) -> bool:
+src/vmap/config.py:128:    return any(a <= t <= b for a, b in windows)
+src/vmap/app/screens/liquidity.py:38:    fig=make_subplots(rows=3,cols=1,shared_xaxes=True,subplot_titles=("Spread (bps)","Độ sâu sổ lệnh (tỷ đồng)","OBI và WOBI"))
+src/vmap/app/screens/reports.py:68:    rows=list_reports(history_db,limit=25)
+src/vmap/app/screens/reports.py:69:    if not rows:
+src/vmap/app/screens/reports.py:72:        hist=pd.DataFrame(rows,columns=["ID","Loại báo cáo","Mã","Từ ngày","Đến ngày","Thời điểm tạo","Tên tệp"])
+src/vmap/ssi/auth.py:23:    streaming_url: str = "wss://stream.ssi.com.vn/ws/v3",
+src/vmap/ssi/auth.py:56:        streaming_url: str = "wss://stream.ssi.com.vn/ws/v3",
+src/vmap/ssi/rest.py:107:                sym = row.get("symbol") or row.get("StockSymbol") or row.get("Symbol")
+src/vmap/ssi/rest.py:128:        rows: list[dict[str, Any]] = []
+src/vmap/ssi/rest.py:141:                        rows.append(plain)
+src/vmap/ssi/rest.py:143:        return rows
+src/vmap/ssi/rest.py:147:        rows = self._call_md("get_ohlc_1minute", symbol.strip().upper())
+src/vmap/ssi/rest.py:148:        plain_rows = [_to_plain(r) for r in (rows or [])]
+src/vmap/ssi/rest.py:149:        return [r for r in plain_rows if isinstance(r, dict)]
+src/vmap/ssi/stream.py:40:def _parse_channels(
+src/vmap/ssi/stream.py:41:    raw_channels: list[str],
+src/vmap/ssi/stream.py:50:    for ch in raw_channels or []:
+src/vmap/ssi/stream.py:82:def _subscribe_all(streaming: Any, settings: Settings) -> list[str]:
+src/vmap/ssi/stream.py:84:    quote_syms, trade_syms, index_ids = _parse_channels(
+src/vmap/ssi/stream.py:85:        settings.stream_channels,
+src/vmap/ssi/stream.py:91:    if trade_syms and callable(getattr(streaming, "subscribe_symbol_trade", None)):
+src/vmap/ssi/stream.py:92:        streaming.subscribe_symbol_trade(trade_syms)
+src/vmap/ssi/stream.py:95:    if quote_syms and callable(getattr(streaming, "subscribe_symbol_quote", None)):
+src/vmap/ssi/stream.py:96:        streaming.subscribe_symbol_quote(quote_syms)
+src/vmap/ssi/stream.py:100:        if callable(getattr(streaming, "subscribe_index_summary", None)):
+src/vmap/ssi/stream.py:101:            streaming.subscribe_index_summary([idx])
+src/vmap/ssi/stream.py:103:        elif callable(getattr(streaming, "subscribe_index", None)):
+src/vmap/ssi/stream.py:104:            streaming.subscribe_index(idx)
+src/vmap/ssi/stream.py:189:                subs = _subscribe_all(streaming, self.s)
+src/vmap/ssi/stream.py:217:            self.on_event("connect", f"channels={len(self.s.stream_channels)}")
+src/vmap/ssi/schema.py:35:    "symbol": ["Symbol", "symbol", "s"],
+src/vmap/ssi/schema.py:36:    "last_price": ["LastPrice", "MatchPrice", "price", "p"],
+src/vmap/ssi/schema.py:37:    "last_vol": ["LastVol", "MatchVol", "quantity", "q"],
+src/vmap/ssi/schema.py:47:    "symbol": ["Symbol", "symbol", "s"],
+src/vmap/ssi/schema.py:100:    """Tách `(topic, payload_dict)` từ chuỗi JSON hoặc dict của FastConnect V3.
+src/vmap/ssi/schema.py:102:    Trả về `("", {})` nếu là bản tin điều khiển/ACK (ví dụ `{"method": "subscribe", ...}`).
+src/vmap/ssi/schema.py:120:    # Bỏ qua frame xác nhận subscribe / ping / control không mang dữ liệu thị trường
+src/vmap/ssi/schema.py:121:    if obj.get("method") == "subscribe" and "data" not in obj and "content" not in obj:
+src/vmap/ssi/schema.py:124:    topic = str(obj.get("topic") or obj.get("rType") or obj.get("channel") or "").strip()
+src/vmap/ssi/schema.py:134:            if topic and "topic" not in merged:
+src/vmap/ssi/schema.py:135:                merged["_topic"] = topic
+src/vmap/ssi/schema.py:136:            return topic, merged
+src/vmap/ssi/schema.py:138:    return topic, obj
+src/vmap/ssi/schema.py:186:def parse_index_message(payload: dict[str, Any], topic: str = "") -> dict[str, Any]:
+src/vmap/ssi/schema.py:188:    idx_msg = IndexSummaryMessage.from_dict(payload, topic=topic)
+src/vmap/ssi/schema.py:228:    topic, payload = unwrap_v3_message(raw)
+src/vmap/ssi/schema.py:232:    t_low = topic.lower()
+src/vmap/ssi/schema.py:235:        return "index", parse_index_message(payload, topic=topic)
+src/vmap/ssi/schema.py:246:    return "raw", {"topic": topic, "payload": payload}
+src/vmap/data/normalize.py:61:    """Nhận diện tin FastConnect V3 (khung {topic, data} hoặc dataclass đã serialize) và đổi về tên trường nội bộ.
+src/vmap/data/normalize.py:63:    topic = str(obj.get("topic") or "").lower()
+src/vmap/data/normalize.py:67:    if topic.startswith("indexsummary") or (has_data and "index" in obj):
+src/vmap/data/normalize.py:68:        code = topic.split(".", 1)[1] if "." in topic else str(obj.get("index") or "")
+src/vmap/data/normalize.py:72:        legacy["RType"], legacy["IndexId"] = "MI", code.upper()
+src/vmap/data/normalize.py:79:    if topic.startswith("quote") or any(k in payload for k in ("bids", "asks", "bid_prices", "ask_prices")):
+src/vmap/data/normalize.py:80:        sym = sc.pick(payload, ["s", "symbol", "Symbol"]) or (topic.split(".", 1)[1] if "." in topic else "")
+src/vmap/data/normalize.py:83:        legacy.update({"RType": "X-QUOTE", "Symbol": str(sym).upper()})
+src/vmap/data/normalize.py:91:    if topic.startswith("trade") or {"total_volume", "quantity"} & payload.keys() or {"s", "p", "q"} <= payload.keys():
+src/vmap/data/normalize.py:92:        sym = sc.pick(payload, ["s", "symbol", "Symbol"]) or (topic.split(".", 1)[1] if "." in topic else "")
+src/vmap/data/normalize.py:95:        legacy.update({"RType": "X-TRADE", "Symbol": str(sym).upper(),
+src/vmap/data/normalize.py:96:                       "LastPrice": sc.pick(payload, ["p", "price"]), "LastVol": sc.pick(payload, ["q", "quantity"]),
+src/vmap/data/normalize.py:122:    rtype = str(inner.get("RType") or obj.get("MessageType") or obj.get("RType") or "").upper()
+src/vmap/data/normalize.py:159:        raise ParseError("Thiếu Symbol")
+src/vmap/data/normalize.py:202:        raise ParseError("Thiếu Symbol")
+src/vmap/data/collector.py:77:        sym = str(d.get("Symbol") or d.get("symbol") or d.get("s") or "").upper()
+src/vmap/data/simulator.py:41:    c = {"RType": "X-QUOTE", "TradingDate": ts.strftime("%d/%m/%Y"), "Time": ts.strftime("%H:%M:%S"),
+src/vmap/data/simulator.py:42:         "Symbol": sym, "RefPrice": ref, "TradingSession": session}
+src/vmap/data/simulator.py:44:        c[f"BidPrice{i}"], c[f"BidVol{i}"] = bid1 - (i - 1) * tick, int(vol_b[i - 1])
+src/vmap/data/simulator.py:45:        c[f"AskPrice{i}"], c[f"AskVol{i}"] = ask1 + (i - 1) * tick, int(vol_a[i - 1])
+src/vmap/data/simulator.py:116:                        q["BidPrice1"] = "ATO"           # giá không hợp lệ
+src/vmap/data/simulator.py:121:                            for key in ("BidPrice", "BidVol", "AskPrice", "AskVol"):
+src/vmap/data/simulator.py:134:                    send({"RType": "X-TRADE", "TradingDate": ts.strftime("%d/%m/%Y"),
+src/vmap/data/simulator.py:135:                          "Time": ts.strftime("%H:%M:%S"), "Symbol": s, "LastPrice": px, "LastVol": lv,
+src/vmap/data/simulator.py:140:            send({"RType": "MI", "IndexId": settings.index_code, "TradingDate": ts.strftime("%d/%m/%Y"),
+src/vmap/analytics/aggregate.py:35:    rows = [fi.book_metrics(json.loads(b), json.loads(a), s.obi_levels, s.depth_levels)
+src/vmap/analytics/aggregate.py:37:    m = pd.DataFrame(rows, index=q.index)
+src/vmap/reports/pdf_generator.py:26:    Path("C:/Windows/Fonts/arial.ttf"),
+src/vmap/reports/pdf_generator.py:51:def dataframe_table(df: pd.DataFrame, max_rows: int = 35):
+src/vmap/reports/pdf_generator.py:54:    view = df.head(max_rows).copy()
+src/vmap/reports/pdf_generator.py:58:    table = Table(data, repeatRows=1, colWidths=widths, hAlign="LEFT")
+src/vmap/reports/pdf_generator.py:73:    if len(df) > max_rows:
+src/vmap/reports/pdf_generator.py:74:        result.append(Paragraph(f"Hiển thị {max_rows}/{len(df)} dòng đầu tiên. Dữ liệu đầy đủ vẫn được giữ trong hệ thống.", getSampleStyleSheet()["Italic"]))
+src/vmap/reports/pdf_generator.py:110:    meta_rows = [[_cell(k), _cell(v)] for k, v in metadata.items()]
+src/vmap/reports/pdf_generator.py:111:    if meta_rows:
+src/vmap/reports/pdf_generator.py:112:        mt = Table(meta_rows, colWidths=[42*mm, 210*mm])
+src/vmap/reports/report_history.py:38:        rows = con.execute(
+src/vmap/reports/report_history.py:42:    return rows
+scripts/collect.py:46:                s.stream_channels = []
+scripts/export_data.py:46:    rows = []
+scripts/export_data.py:53:        rows.append(row)
+scripts/export_data.py:54:    pd.DataFrame(rows).to_csv(out / f"quotes_sample_{src}.csv", index=False, encoding=enc)
+scripts/probe_stream.py:51:        st.subscribe_symbol_trade(SYMBOLS)
+scripts/probe_stream.py:52:        st.subscribe_symbol_quote(SYMBOLS)
+scripts/probe_stream.py:53:        st.subscribe_index_summary(s.index_code)
+scripts/report_numbers.py:135:    rows = []
+scripts/report_numbers.py:140:            rows.append((f"{vn(eps*100,2)}%", vn(th, 1), f"{vn(div*100,1)}%", f"{vn(conc(eps, th)*100,1)}%"))
+scripts/report_numbers.py:141:    L += [md_table(pd.DataFrame(rows, columns=["ε", "Ngưỡng MBI", "Phút phân kỳ", "Đồng thuận về dấu"])), ""]
+scripts/report_numbers.py:178:        rows = []
+scripts/report_numbers.py:183:                rows.append((vn(z, 1), vn(fl, 2), len(aa)))
+scripts/report_numbers.py:184:        L += [md_table(pd.DataFrame(rows, columns=["Ngưỡng z", "Sàn WOBI", "Số cảnh báo"])), ""]
+scripts/report_numbers.py:190:    rows, worst = [], 0.0
+scripts/report_numbers.py:197:            rows.append((f"{r.symbol} {r.ts_exchange[5:10]} {r.ts_exchange[11:19]}", lab, vn(m[key], nd), vn(ind[key], nd),
+scripts/report_numbers.py:200:          md_table(pd.DataFrame(rows, columns=["Bản ghi", "Chỉ báo", "Python", "Tính độc lập", "Biểu thức để tự tính tay"])), "",

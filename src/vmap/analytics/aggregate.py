@@ -88,8 +88,8 @@ def breadth_from_trades(db, source: str, symbols: list[str]) -> pd.DataFrame:
     last = t.groupby(["session_date", "minute", "symbol"], as_index=False).last()
     out = []
     for d, day in last.groupby("session_date"):
-        px = day.pivot(index="minute", columns="symbol", values="last_price").ffill()
-        rf = day.pivot(index="minute", columns="symbol", values="ref_price").ffill().bfill()
+        px = day.pivot(index="minute", columns="symbol", values="last_price").apply(pd.to_numeric, errors="coerce").ffill()
+        rf = day.pivot(index="minute", columns="symbol", values="ref_price").apply(pd.to_numeric, errors="coerce").ffill().bfill()
         rf = rf.reindex(columns=px.columns)
         valid = px.notna() & rf.notna()
         adv, dec = ((px > rf) & valid).sum(axis=1), ((px < rf) & valid).sum(axis=1)

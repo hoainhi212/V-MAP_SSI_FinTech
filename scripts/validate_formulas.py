@@ -1,10 +1,11 @@
-"""Sinh bảng đối chiếu 6.2: giá trị Python (pipeline) vs giá trị tính độc lập từng bước.
+"""Sinh bảng đối chiếu công thức: giá trị Python (pipeline) vs giá trị tính độc lập từng bước.
 
 In kèm biểu thức số học để bạn TỰ tính tay/Excel các bản ghi đã chọn rồi dán vào báo cáo.
+Mẫu chọn theo --seed nên chạy lại cùng --db/--source/--n/--seed sẽ ra đúng các bản ghi cũ.
 """
 import argparse
 import json
-import math
+import random
 
 import _common  # noqa: F401
 from vmap.config import load_settings
@@ -34,8 +35,16 @@ def main():
     a = ap.parse_args()
     s = load_settings()
     db = Database(a.db or s.db_path)
-    q = db.read("SELECT id, ts_exchange, symbol, bid_levels, ask_levels FROM quotes WHERE source=? AND book_state='ok' "
-                "ORDER BY RANDOM() LIMIT ?", (a.source, a.n))
+    # Lấy mẫu có seed (tái lập được): đọc danh sách id hợp lệ theo thứ tự cố định, chọn ngẫu nhiên bằng seed,
+    # rồi nạp lại đúng các bản ghi đó. (Trước đây dùng ORDER BY RANDOM() nên --seed không có tác dụng.)
+    ids = db.read("SELECT id FROM quotes WHERE source=? AND book_state='ok' ORDER BY id", (a.source,))["id"].tolist()
+    if not ids:
+        raise SystemExit(f"Không có bản ghi quotes hợp lệ cho source='{a.source}'.")
+    random.seed(a.seed)
+    pick = sorted(random.sample(ids, min(a.n, len(ids))))
+    marks = ",".join("?" * len(pick))
+    q = db.read("SELECT id, ts_exchange, symbol, bid_levels, ask_levels FROM quotes "
+                f"WHERE id IN ({marks}) ORDER BY id", tuple(pick))
     print(f"{'Bản ghi':<20}{'Chỉ báo':<12}{'Python':>22}{'Độc lập':>22}{'Sai lệch':>12}")
     worst = 0.0
     for r in q.itertuples():
